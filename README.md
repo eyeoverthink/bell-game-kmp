@@ -29,8 +29,10 @@ Wasm runtime, and the navigation marks are drawn circles, so the page does not
 fetch a fallback face from fonts.gstatic.com. The physics and the interface
 live in `commonMain`.
 
-This repository is a private contest project. It is not published and it has
-not been submitted anywhere.
+## Kotlin Multiplatform Contest essay
+
+[Read the 300-word contest essay](docs/ESSAY.md). The source code and launch
+instructions for desktop, Android, and Web (Wasm) are in this repository.
 
 ## The physics, in plain words
 
