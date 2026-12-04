@@ -90,8 +90,8 @@ and the browser render the same composables.
 
 ## Run it
 
-You need a JDK 17 or newer. This project is built and run with JDK 21. No API
-keys, no `local.properties` secrets, and no accounts.
+Use JDK 21, the version used in CI. The first build downloads Gradle and its
+build dependencies. The running app needs no network, API keys, or accounts.
 
 From the repository root:
 
@@ -163,6 +163,17 @@ static file server, is:
 ```
 
 The output is under `composeApp/build/dist/wasmJs/productionExecutable/`.
+
+## Try the key features
+
+1. **Table:** Select **Classical**, flip an answer switch, and press **Run**.
+   The best local plan wins 75%. Switch to **Quantum** or **PR box** to compare.
+2. **Bench:** Select **Tsirelson**, then **Sample 2,000**. Compare the sample
+   with the analytical quantum ceiling of about 85.36%.
+3. **Causality:** Select **PR box**, set depth 3, and press **Deal one hand**.
+   Switch to **Quantum** at the same depth and compare the information meter.
+4. **Ledger** shows the table and bench results. **Story** explains the rules
+   and why the three ceilings differ.
 
 ## Project structure
 
