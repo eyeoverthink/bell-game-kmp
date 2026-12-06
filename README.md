@@ -29,8 +29,10 @@ Wasm runtime, and the navigation marks are drawn circles, so the page does not
 fetch a fallback face from fonts.gstatic.com. The physics and the interface
 live in `commonMain`.
 
-This repository is a private contest project. It is not published and it has
-not been submitted anywhere.
+## Kotlin Multiplatform Contest essay
+
+[Read the 300-word contest essay](docs/ESSAY.md). The source code and launch
+instructions for desktop, Android, and Web (Wasm) are in this repository.
 
 ## The physics, in plain words
 
@@ -88,8 +90,8 @@ and the browser render the same composables.
 
 ## Run it
 
-You need a JDK 17 or newer. This project is built and run with JDK 21. No API
-keys, no `local.properties` secrets, and no accounts.
+Use JDK 21, the version used in CI. The first build downloads Gradle and its
+build dependencies. The running app needs no network, API keys, or accounts.
 
 From the repository root:
 
@@ -162,6 +164,17 @@ static file server, is:
 
 The output is under `composeApp/build/dist/wasmJs/productionExecutable/`.
 
+## Try the key features
+
+1. **Table:** Select **Classical**, flip an answer switch, and press **Run**.
+   The best local plan wins 75%. Switch to **Quantum** or **PR box** to compare.
+2. **Bench:** Select **Tsirelson**, then **Sample 2,000**. Compare the sample
+   with the analytical quantum ceiling of about 85.36%.
+3. **Causality:** Select **PR box**, set depth 3, and press **Deal one hand**.
+   Switch to **Quantum** at the same depth and compare the information meter.
+4. **Ledger** shows the table and bench results. **Story** explains the rules
+   and why the three ceilings differ.
+
 ## Project structure
 
 ```text
@@ -183,10 +196,11 @@ information-causality protocol, and the Compose UI are all in `commonMain`.
 ### How the shared-code share is counted
 
 Count `.kt` lines under `composeApp/src` and the Android shell in
-`androidApp/src`. Drop blank lines. Drop comments, including KDoc. A count
-that keeps comments is higher and is not the figure below: on the first commit
-that figure was 85.7% because comment lines were included. The same tree,
-comments removed, was 83.9% of all Kotlin and 97.4% of production Kotlin.
+`androidApp/src`. Drop blank lines. Drop comments,
+including KDoc. A count that keeps comments is higher and is not the figure
+below: on the first commit that figure was 85.7% because comment lines were
+included. The same tree, comments removed, was 83.9% of all Kotlin and 97.4%
+of production Kotlin.
 
 On the current sources the non-comment count is:
 
@@ -247,7 +261,9 @@ self-contained exhibit and does not want those services.
 ```
 
 `desktopTest` runs the common tests on the JVM. The same tests run on the
-Android host classpath with `:composeApp:testAndroidHostTest`. They check:
+Android host classpath with `:composeApp:testAndroidHostTest`.
+`:androidApp:testDebugUnitTest` is the application module's own unit-test
+task; the shared tests live in `composeApp`. They check:
 
 - the best of the 16 local tables is exactly 0.75, and no table exceeds it
 - the optimal qubit strategy is `cos²(π/8)` analytically, the CHSH value is
